@@ -42,10 +42,7 @@ public class SearchPage extends BasePage {
         List<String> productUrls = new ArrayList<>();
 
         for (WebElement card : cards) {
-            /*if (productUrls.size() == 2) {
-                break;}
-*/
-            card.click();
+           card.click();
             if (driver.findElement(addToWishlistButton).isDisplayed()) {
                 driver.findElement(addToWishlistButton).click();
                 driver.navigate().back();
