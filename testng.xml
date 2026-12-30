@@ -5,7 +5,6 @@
   </listeners>
   <test name="Wishlist to Cart End-to-End">
     <classes>
-
            <class name="com.dyad.qa.tests.SearchTest"/>
     </classes>
   </test>

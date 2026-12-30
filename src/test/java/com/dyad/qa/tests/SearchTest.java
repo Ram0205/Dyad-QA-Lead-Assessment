@@ -4,16 +4,13 @@ import com.dyad.qa.pages.SearchPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class SearchTest extends BaseTest{
-
-
+public class SearchTest extends BaseTest {
 
     @Test
 
-    public void verifySearch(){
-         searchPage = new SearchPage();
+    public void verifySearch() {
+        searchPage = new SearchPage();
         searchPage.SearchResult("Book");
         Assert.assertTrue(searchPage.getSearchResult());
-
     }
 }

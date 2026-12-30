@@ -24,9 +24,7 @@ public class BaseTest {
     public void setUp() {
         DriverFactory.createDriver();
         DriverFactory.getDriver().get(com.dyad.qa.config.Config.baseUrl());
-
     }
-
     @AfterMethod(alwaysRun = true)
     public void tearDown(ITestResult result) {
         try {
@@ -35,13 +33,11 @@ public class BaseTest {
                 File source = screenshotDriver.getScreenshotAs(OutputType.FILE);
                 String fileName = result.getMethod().getMethodName() + "-" + System.currentTimeMillis() + ".png";
                 Files.copy(source.toPath(), Path.of("reports/screenshots", fileName), StandardCopyOption.REPLACE_EXISTING);
-
             }
         } catch (Exception e) {
 
         } finally {
             DriverFactory.quitDriver();
-
         }
     }
 }

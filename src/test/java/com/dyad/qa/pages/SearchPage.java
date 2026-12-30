@@ -6,7 +6,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,22 +21,19 @@ public class SearchPage extends BasePage {
     private final By addToWishlistButton = By.cssSelector("input[id^='add-to-wishlist-button']");
 
     public void SearchResult(String keyword) {
-
         driver.findElement(searchBox).sendKeys(keyword);
         click(searchButton);
     }
-public boolean getSearchResult(){
-    return driver.findElements(productCards).size()>0;
 
-}
+    public boolean getSearchResult() {
+        return driver.findElements(productCards).size() > 0;
+    }
 
     public List<String> searchAndAddTwoBooksToWishlist(String keyword) {
-
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         WaitUtils.visible(searchBox).clear();
         driver.findElement(searchBox).sendKeys(keyword);
         click(searchButton);
-
         wait.until(ExpectedConditions.visibilityOfElementLocated(productCards));
 
         // Collect product names and URLs before navigating away
@@ -46,19 +42,15 @@ public boolean getSearchResult(){
         List<String> productUrls = new ArrayList<>();
 
         for (WebElement card : cards) {
-
             /*if (productUrls.size() == 2) {
                 break;}
 */
-
             card.click();
             if (driver.findElement(addToWishlistButton).isDisplayed()) {
                 driver.findElement(addToWishlistButton).click();
                 driver.navigate().back();
             }
-
             List<WebElement> titles = card.findElements(productTitles);
-
             if (titles.isEmpty()) {
                 continue;
             }
@@ -73,17 +65,14 @@ public boolean getSearchResult(){
         }
 
         if (productUrls.size() < 2) {
-            throw new IllegalStateException(
-                    "Expected at least two search results, but found " + productUrls.size());
+            throw new IllegalStateException("Expected at least two search results, but found " + productUrls.size());
         }
         List<String> addedProducts = new ArrayList<>();
 
         // Open each product details page and add it to wishlist
         for (int i = 0; i < productUrls.size(); i++) {
-
             driver.get(productUrls.get(i));
-            WebElement wishlistButton = wait.until(
-                    ExpectedConditions.elementToBeClickable(addToWishlistButton));
+            WebElement wishlistButton = wait.until(ExpectedConditions.elementToBeClickable(addToWishlistButton));
             wishlistButton.click();
             addedProducts.add(productNames.get(i));
             System.out.println("Added to wishlist: " + productNames.get(i));
@@ -92,7 +81,6 @@ public boolean getSearchResult(){
             driver.navigate().back();
             wait.until(ExpectedConditions.visibilityOfElementLocated(productCards));
         }
-
         return addedProducts;
     }
 }
